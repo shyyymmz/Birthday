@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Sweet Sixteen Surprise for a Queen</title>
+    <!-- Load Tailwind CSS via CDN for responsive styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FONT IMPORTS: Dancing Script (Title) and Poppins (Body) -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+    
+    <script>
+        // Tailwind Configuration for the aesthetic
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'soft-pink': '#FEEAFA', // Lighter Pink for background
+                        'rose-pink': '#FF69B4', // Rose Pink/Hot Pink for accents
+                        'lavender': '#C3B1E1', // Soft Purple/Lavender
+                        'glitter-gold': '#FFCC00', // Sparkling Gold
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                        title: ['Dancing Script', 'cursive'], 
+                    },
+                    keyframes: {
+                        float: { 
+                            '0%, 100%': { transform: 'translateY(0) translateX(0) rotate(0deg)', opacity: 0.8 },
+                            '50%': { transform: 'translateY(-20px) translateX(10px) rotate(5deg)', opacity: 1 },
+                        },
+                        sparkle: { 
+                            '0%': { transform: 'scale(0.5)', opacity: 0, filter: 'drop-shadow(0 0 5px #FF69B4)' },
+                            '70%': { transform: 'scale(1.1)', opacity: 1, filter: 'drop-shadow(0 0 30px #FFCC00)' },
+                            '100%': { transform: 'scale(1)', opacity: 1 },
+                        },
+                        fall: {
+                            '0%': { transform: 'translateY(-10vh) rotate(0deg)', opacity: 1 },
+                            '100%': { transform: 'translateY(100vh) rotate(720deg)', opacity: 0.5 },
+                        }
+                    },
+                    animation: {
+                        float: 'float 6s ease-in-out infinite alternate',
+                        sparkle: 'sparkle 1.2s ease-out forwards', 
+                        confetti: 'fall linear forwards', 
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* General background and heart container */
+        #app-container {
+            background: linear-gradient(135deg, theme('colors.soft-pink') 0%, theme('colors.lavender') 100%); 
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Heart animation setup */
+        .heart-layer, .confetti-layer {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 10;
+        }
+        .floating-element {
+            position: absolute;
+            animation: float 6s ease-in-out infinite alternate;
+            opacity: 0.8;
+            font-size: 2rem;
+            text-shadow: 0 0 5px white;
+        }
+        
+        /* Styling for the animated profile card */
+        .profile-card {
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.4);
+            transition: transform 0.3s ease;
+        }
+        .profile-card:hover {
+            transform: scale(1.03);
+        }
+
+        /* SCENE 2 SPECIFIC CSS */
+        .scene-two-profile-inner {
+            padding: 1.5rem; 
+            display: inline-block; 
+            box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.06); 
+            border: 1px solid rgba(255, 105, 180, 0.3); 
+            background-color: rgba(255, 105, 180, 0.1); 
+            transition: all 0.3s ease;
+        }
+        .scene-two-profile-inner:hover {
+            background-color: rgba(255, 105, 180, 0.2); 
+        }
+
+        /* SCENE 4: Enhanced Beautiful Font Styling - STRONGER GLOW */
+        .birthday-title-glam {
+            text-shadow: 
+                0 0 10px theme('colors.glitter-gold'),
+                0 0 20px theme('colors.glitter-gold'),
+                0 0 40px theme('colors.rose-pink'); 
+        }
+
+        /* Confetti piece styling */
+        .confetti-piece {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            opacity: 0;
+        }
+        
+        /* Custom loader spinner style */
+        .loader {
+            border: 4px solid #f3f3f3; /* Light grey */
+            border-top: 4px solid #FF69B4; /* Rose Pink */
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            animation: spin 2s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Main Application Container -->
+    <div id="app-container" class="relative">
+        
+        <!-- Floating Elements (Hearts & Sparkles) -->
+        <div id="heart-layer" class="heart-layer">
+            <span class="floating-element" style="left: 10%; top: 5%; animation-delay: 0s; color: theme('colors.rose-pink');">💖</span>
+            <span class="floating-element" style="left: 30%; top: 50%; animation-delay: 2s; color: theme('colors.glitter-gold');">✨</span>
+            <span class="floating-element" style="right: 20%; top: 20%; animation-delay: 4s; color: theme('colors.lavender');">💜</span>
+            <span class="floating-element" style="left: 5%; bottom: 10%; animation-delay: 1s; color: theme('colors.rose-pink');">🌸</span>
+            <span class="floating-element" style="right: 50%; bottom: 30%; animation-delay: 3s; color: theme('colors.glitter-gold');">⭐</span>
+        </div>
+
+        <!-- Confetti Layer -->
+        <div id="confetti-layer" class="confetti-layer z-30"></div>
+
+        <!-- Dynamic Scene Content -->
+        <div id="scene-content" class="relative z-20 flex items-center justify-center min-h-screen p-4 sm:p-8">
+            <!-- Content will be injected here by JavaScript -->
+        </div>
+        
+        <!-- LLM Modal Template (Used for input and output) -->
+        <div id="llmModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+            <div class="bg-white p-6 rounded-xl shadow-2xl max-w-lg w-full transform transition-transform duration-300 scale-95" id="llmModalContent">
+                <h3 class="text-2xl font-bold font-title text-rose-pink mb-4" id="modalTitle"></h3>
+                <div class="loader mx-auto my-8 hidden" id="modalLoader"></div>
+                <div class="text-gray-700 whitespace-pre-wrap font-sans" id="modalBody">
+                    <p id="modalText"></p>
+                </div>
+                <!-- Default Close Button (hidden during loading) -->
+                <button id="llmModalCloseBtn" onclick="closeModal()" class="mt-6 w-full py-2 bg-lavender text-white font-bold rounded-lg hover:bg-rose-pink transition duration-300">
+                    Close
+                </button>
+            </div>
+        </div>
+
+        <!-- Shared Wishes Modal Template -->
+        <div id="wishesModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+            <div class="bg-white p-6 rounded-xl shadow-2xl max-w-xl w-full h-3/4 max-h-[80vh] flex flex-col" id="wishesModalContent">
+                <h3 class="text-3xl font-bold font-title text-rose-pink mb-4 text-center">Shared Wish Archive 👑</h3>
+                
+                <!-- Button for adding a wish from within the archive -->
+                <button onclick="document.getElementById('wishesModal').classList.add('hidden'); startWishGeneration();" 
+                        class="mb-4 py-2 bg-glitter-gold text-gray-800 font-bold rounded-full shadow-md transition duration-300 hover:bg-yellow-500">
+                    ✍️ Add Your Wish to the Archive
+                </button>
+                
+                <div class="flex-grow overflow-y-auto space-y-4 p-2" id="wishesList">
+                    <!-- Saved wishes will be loaded here -->
+                </div>
+                <button onclick="document.getElementById('wishesModal').classList.add('hidden')" class="mt-6 w-full py-2 bg-lavender text-white font-bold rounded-lg hover:bg-rose-pink transition duration-300">
+                    Dismiss
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- MODULE SCRIPT FOR FIREBASE AND ASYNC OPERATIONS -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, addDoc, onSnapshot, collection, query, setLogLevel } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // --- GLOBAL CONFIGS & STATE ---
+        
+        const API_KEY = ""; 
+        const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${API_KEY}`;
+        const MAX_RETRIES = 3;
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+        let app;
+        let db;
+        let auth;
+        let userId = null;
+        // Reference to the PUBLIC collection for shared wishes
+        let publicWishesCollectionRef = null; 
+        
+        // Local state for app data
+        const appState = {
+            currentScene: 1,
+            userData: {
+                name: '',
+                handle: '',
+                contact: ''
+            },
+            wishes: [] // Stores saved wishes (now shared)
+        };
+
+        const sceneContent = document.getElementById('scene-content');
+        const confettiLayer = document.getElementById('confetti-layer');
+        const defaultProfileImageUrl = 'https://i.postimg.cc/qBN9wXz4/unnamed.jpg'; 
+        
+        // --- FIREBASE INITIALIZATION & AUTH ---
+
+        function initFirebase() {
+            try {
+                // setLogLevel('Debug'); // Uncomment for debugging
+                app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
+
+                onAuthStateChanged(auth, async (user) => {
+                    if (user) {
+                        userId = user.uid;
+                    } else {
+                         // Fallback to anonymous sign-in if token is missing/expired
+                        await signInAnonymously(auth);
+                        userId = auth.currentUser.uid;
+                    }
+                    console.log("Firebase Auth Ready. User ID:", userId);
+                    
+                    // Public path for shared wishes: /artifacts/{appId}/public/data/shared_wishes
+                    publicWishesCollectionRef = collection(db, 'artifacts', appId, 'public', 'data', 'shared_wishes');
+                    setupWishesListener();
+                    
+                    // Render initial scene only after auth is ready
+                    if (appState.currentScene === 1) {
+                         renderScene(); 
+                    }
+                });
+
+                if (initialAuthToken) {
+                    signInWithCustomToken(auth, initialAuthToken).catch(e => {
+                        console.error("Custom token sign-in failed, trying anonymous:", e);
+                    });
+                }
+                
+            } catch (e) {
+                console.error("Failed to initialize Firebase:", e);
+                renderScene(); 
+            }
+        }
+        
+        // --- FIRESTORE LISTENERS ---
+
+        function setupWishesListener() {
+            if (!publicWishesCollectionRef) return;
+
+            const q = query(publicWishesCollectionRef);
+
+            onSnapshot(q, (snapshot) => {
+                const newWishes = [];
+                snapshot.forEach((doc) => {
+                    newWishes.push({ id: doc.id, ...doc.data() });
+                });
+                
+                // Sort by timestamp (newest first)
+                newWishes.sort((a, b) => b.timestamp - a.timestamp); 
+                appState.wishes = newWishes;
+                console.log("Shared Wishes updated:", appState.wishes.length);
+                renderWishesList(); // Update the shared wishes modal if it's open
+            }, (error) => {
+                // Informative error log for security rule issues
+                console.error("Error listening to shared wishes. This likely indicates a security rule issue preventing public read access. Path attempted:", publicWishesCollectionRef.path, error);
+            });
+        }
+        
+        // --- GEMINI API CORE FUNCTION ---
+
+        /**
+         * Generic function to fetch content from the Gemini API with exponential backoff.
+         */
+        async function fetchGeminiContent(prompt, systemPrompt = "", retryCount = 0) {
+            const payload = {
+                contents: [{ parts: [{ text: prompt }] }],
+                systemInstruction: { parts: [{ text: systemPrompt }] },
+            };
+
+            try {
+                const response = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const result = await response.json();
+                const text = result.candidates?.[0]?.content?.parts?.[0]?.text || "Sorry, I couldn't generate a response right now.";
+                return text;
+
+            } catch (error) {
+                console.error("Gemini API Error:", error);
+                if (retryCount < MAX_RETRIES) {
+                    const delay = Math.pow(2, retryCount) * 1000;
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                    return fetchGeminiContent(prompt, systemPrompt, retryCount + 1);
+                }
+                return "The magic spark ran out! Please try again later.";
+            }
+        }
+        
+        /**
+         * Generates a wish using Gemini and populates the text area.
+         */
+        async function autoGenerateWish() {
+            const authorName = document.getElementById('authorName').value.trim() || 'A Secret Admirer';
+            const wishTextarea = document.getElementById('wishText');
+            const autoWriteBtn = document.getElementById('autoWriteBtn');
+            const submitBtn = document.getElementById('confirmWishBtn');
+
+            // Set UI to loading state
+            autoWriteBtn.disabled = true;
+            submitBtn.disabled = true;
+            autoWriteBtn.textContent = 'Generating...';
+            wishTextarea.value = 'Writing the perfect message...';
+            
+            const prompt = `Write a sweet, heartfelt, and celebratory Sweet Sixteen message for "Laiba (The Queen)". Write the message as if it is coming from "${authorName}". Include relevant emojis. Keep the message to a maximum of 3 sentences, perfect for a comment section.`;
+            const systemPrompt = "You are a friendly, creative message writer. Your tone is always warm and celebratory.";
+
+            const generatedText = await fetchGeminiContent(prompt, systemPrompt);
+
+            // Restore UI state
+            autoWriteBtn.disabled = false;
+            submitBtn.disabled = false;
+            autoWriteBtn.textContent = '✨ Auto-Write Wish';
+            
+            // Populate the text area
+            wishTextarea.value = generatedText;
+            document.getElementById('wishInputError').classList.add('hidden');
+        }
+
+        /**
+         * Step 2: Saves the user-submitted (or generated) wish to the PUBLIC Firestore collection.
+         */
+        async function submitWishAndSave(authorName, wishText) {
+            const recipientName = 'Laiba (The Queen)';
+            const occasion = 'Sweet Sixteen';
+
+            if (!publicWishesCollectionRef || !userId) {
+                console.error("Firestore not ready or user not authenticated.");
+                openModal("Error 💔", "Could not submit the wish. Please refresh and try again.", false);
+                return;
+            }
+
+            // Show loading state
+            openModal(`✍️ Submitting Comment by ${authorName}...`, `Saving your heartfelt message to the public archive.`, true);
+
+            // 1. Save to PUBLIC Firestore
+            try {
+                await addDoc(publicWishesCollectionRef, {
+                    recipient: recipientName,
+                    occasion: occasion,
+                    authorName: authorName, 
+                    wishText: wishText,
+                    timestamp: Date.now(), 
+                    authorId: userId 
+                });
+                console.log("Public Wish successfully saved!");
+            } catch (error) {
+                console.error("Error saving public document:", error);
+            }
+
+            // 2. Display the result
+            document.getElementById('modalLoader').classList.add('hidden');
+            document.getElementById('modalTitle').textContent = `Wish by ${authorName} (Submitted!)`;
+            document.getElementById('modalBody').innerHTML = `
+                <p class="text-xl text-gray-800 font-semibold mb-4">Recipient: <span class="text-lavender">${recipientName}</span> | Occasion: <span class="text-rose-pink">${occasion}</span></p>
+                <div class="p-4 bg-soft-pink border-l-4 border-rose-pink rounded-lg shadow-inner">
+                    <p class="text-gray-700 whitespace-pre-wrap font-sans">${wishText}</p>
+                </div>
+            `;
+            
+            // --- UPDATED: Change button text and action to view the archive ---
+            const modalCloseBtn = document.getElementById('llmModalCloseBtn');
+            modalCloseBtn.textContent = 'View Archive 📜';
+            modalCloseBtn.onclick = () => {
+                closeModal();
+                window.openWishesArchive(); // Open the archive modal
+            };
+            modalCloseBtn.style.display = 'block'; 
+        }
+
+        /**
+         * Step 1: Prompts the user for author name and wish text.
+         */
+        window.startWishGeneration = function() {
+            const defaultAuthor = appState.userData.name || '';
+            const modalTitle = document.getElementById('modalTitle');
+            const modalBody = document.getElementById('modalBody');
+            const modalCloseBtn = document.getElementById('llmModalCloseBtn');
+
+            // Reset modal button to default state before setting up the form
+            modalCloseBtn.textContent = 'Close';
+            modalCloseBtn.onclick = closeModal;
+
+            modalTitle.textContent = "Add Your Comment to the Archive";
+            
+            // Dynamically inject the input form
+            modalBody.innerHTML = `
+                <div class="">
+                    <label for="authorName" class="block text-md font-semibold text-rose-pink font-sans mb-2">Your Name:</label>
+                    <input type="text" id="authorName" value="${defaultAuthor}"
+                           class="w-full p-3 border-2 border-rose-pink rounded-lg focus:ring-lavender focus:border-lavender transition duration-150 font-sans" 
+                           placeholder="Your Name">
+
+                    <label for="wishText" class="block text-md font-semibold text-gray-700 font-sans pt-2 flex justify-between items-center">
+                        <span>Your Wish/Comment:</span>
+                        <!-- NEW GEMINI BUTTON -->
+                        <button id="autoWriteBtn" type="button" class="text-center py-1 px-2 bg-glitter-gold text-gray-800 rounded-full hover:bg-yellow-500 transition duration-150 shadow-md">
+                            ✨ Auto-Write Wish
+                        </button>
+                    </label>
+                    <textarea id="wishText" rows="4" 
+                           class="w-full p-3 border-2 border-lavender rounded-lg focus:ring-rose-pink focus:border-rose-pink transition duration-150 font-sans" 
+                           placeholder="Write a sweet message for the Queen!"></textarea>
+                    
+                    <p id="wishInputError" class="text-red-500 text-sm hidden"></p>
+                </div>
+                <button id="confirmWishBtn" class="w-full mt-6 py-3 bg-rose-pink text-white font-extrabold text-lg rounded-full shadow-lg hover:bg-pink-600 transition duration-300 transform hover:scale-[1.02]">
+                    Submit
+                </button>
+            `;
+            document.getElementById('modalLoader').classList.add('hidden');
+            modalCloseBtn.style.display = 'none'; // Hide the original close button
+
+            // Attach the handlers
+            document.getElementById('autoWriteBtn').onclick = autoGenerateWish;
+
+            document.getElementById('confirmWishBtn').onclick = () => {
+                const authorInput = document.getElementById('authorName');
+                const wishInput = document.getElementById('wishText');
+                const errorEl = document.getElementById('wishInputError');
+
+                const authorName = authorInput.value.trim();
+                const wishText = wishInput.value.trim();
+                
+                if (!authorName || !wishText) {
+                    errorEl.textContent = 'Both your name and the wish are required.';
+                    errorEl.classList.remove('hidden');
+                    return;
+                }
+                
+                // Clear error, restore modal for loading, and call submission function
+                errorEl.classList.add('hidden');
+                modalBody.innerHTML = ''; 
+                submitWishAndSave(authorName, wishText);
+            };
+            
+            // Open the modal
+            document.getElementById('llmModal').classList.remove('hidden');
+            document.getElementById('llmModalContent').classList.add('scale-100');
+        }
+
+        // --- SHARED WISHES DISPLAY ---
+
+        window.openWishesArchive = function() {
+            document.getElementById('wishesModal').classList.remove('hidden');
+            renderWishesList();
+        }
+
+        function renderWishesList() {
+            const listContainer = document.getElementById('wishesList');
+            if (appState.wishes.length === 0) {
+                listContainer.innerHTML = `
+                    <p class="text-center text-gray-500 italic mt-8">
+                        No magical wishes have been shared yet. Be the first!
+                    </p>
+                `;
+                return;
+            }
+
+            listContainer.innerHTML = appState.wishes.map(wish => {
+                const date = new Date(wish.timestamp).toLocaleDateString();
+                // Highlight the wish if it was posted by the current user
+                const isAuthor = wish.authorId === userId;
+                const authorDisplay = isAuthor ? `${wish.authorName} (You)` : wish.authorName;
+                const cardClass = isAuthor ? 'bg-rose-pink/20 border-rose-pink shadow-xl' : 'bg-soft-pink border-lavender shadow-md';
+
+                return `
+                    <div class="p-4 rounded-xl border-2 ${cardClass}">
+                        <div class="flex justify-between items-start mb-2">
+                            <h4 class="text-lg font-bold text-rose-pink">${authorDisplay} wishes for ${wish.recipient}</h4>
+                            <span class="text-xs text-gray-500">${date}</span>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-2 italic">Occasion: ${wish.occasion}</p>
+                        <p class="text-gray-700 whitespace-pre-wrap">${wish.wishText}</p>
+                    </div>
+                `;
+            }).join('');
+        }
+        
+        // --- GENERIC UTILITIES ---
+        
+        function openModal(title, message = "", showLoader = false) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalBody').innerHTML = `<p id="modalText">${message}</p>`;
+            document.getElementById('modalLoader').classList.toggle('hidden', !showLoader);
+            
+            const modalCloseBtn = document.getElementById('llmModalCloseBtn');
+            modalCloseBtn.style.display = showLoader ? 'none' : 'block';
+
+            document.getElementById('llmModal').classList.remove('hidden');
+            document.getElementById('llmModalContent').classList.add('scale-100');
+        }
+
+        window.closeModal = function() {
+            document.getElementById('llmModalContent').classList.remove('scale-100');
+            document.getElementById('llmModal').classList.add('hidden');
+            // Ensure the button is reset to default when closing
+            const modalCloseBtn = document.getElementById('llmModalCloseBtn');
+            modalCloseBtn.textContent = 'Close';
+            modalCloseBtn.onclick = closeModal;
+            modalCloseBtn.style.display = 'block';
+        }
+
+        /**
+         * Creates a burst of confetti for the final celebration scene.
+         */
+        function createConfetti() {
+            confettiLayer.innerHTML = ''; 
+            const colors = ['bg-rose-pink', 'bg-glitter-gold', 'bg-lavender', 'bg-white'];
+            const count = 100;
+            for (let i = 0; i < count; i++) {
+                const piece = document.createElement('div');
+                const colorClass = colors[Math.floor(Math.random() * colors.length)];
+                const size = Math.random() * 10 + 5; 
+                piece.className = `confetti-piece ${colorClass}`;
+                piece.style.width = `${size}px`;
+                piece.style.height = `${size}px`;
+                const computedColor = getComputedStyle(document.documentElement).getPropertyValue(`--tw-color-${colorClass.slice(3)}`);
+                piece.style.backgroundColor = computedColor || '#FF69B4'; 
+                piece.style.left = `${Math.random() * 100}vw`;
+                piece.style.top = `${Math.random() * 100}vh`; 
+                piece.style.animationDuration = `${Math.random() * 2 + 3}s`; 
+                piece.style.animationDelay = `-${Math.random() * 5}s`; 
+                piece.style.animationName = 'fall';
+                piece.style.animationIterationCount = 'infinite';
+                piece.style.opacity = Math.random() * 0.5 + 0.5;
+                confettiLayer.appendChild(piece);
+            }
+        }
+        
+        /**
+         * Renders the content for the current scene.
+         */
+        function renderScene() {
+            sceneContent.innerHTML = '';
+            if (appState.currentScene !== 4) {
+                confettiLayer.innerHTML = '';
+            }
+            let html = '';
+
+            switch (appState.currentScene) {
+                case 1:
+                    html = getScene1HTML();
+                    break;
+                case 2:
+                    html = getScene2HTML();
+                    break;
+                case 3:
+                    html = getScene3HTML();
+                    break; 
+                case 4:
+                    html = getScene4HTML();
+                    setTimeout(() => {
+                        const finalMessageEl = document.getElementById('finalMessage');
+                        if (finalMessageEl) {
+                            finalMessageEl.classList.add('animate-sparkle');
+                        }
+                    }, 100);
+                    createConfetti(); 
+                    break;
+                default:
+                    html = `<div class="text-center text-red-500">Error: Magic Lost. Please refresh.</div>`;
+            }
+            sceneContent.innerHTML = html;
+        }
+
+        /**
+         * Scene 1: Entry Form (Pastel Theme)
+         */
+        function getScene1HTML() {
+            return `
+                <div class="w-full max-w-sm bg-white/90 p-8 rounded-2xl profile-card border-b-4 border-rose-pink">
+                    <h2 class="text-3xl font-title text-rose-pink mb-6 text-center">Enter the Fairy Tale...</h2>
+                    <p class="text-gray-600 mb-6 text-center font-sans">Let's make sure the scroll has the right details.</p>
+                    
+                    <div class="space-y-4 font-sans">
+                        <input type="text" id="inputName" placeholder="Your  Name" value="${appState.userData.name}" 
+                                class="w-full p-3 border-2 border-lavender rounded-lg focus:ring-rose-pink focus:border-rose-pink transition duration-150">
+                        
+                        <input type="text" id="inputHandle" placeholder="Instagram id" value="${appState.userData.handle}" 
+                                class="w-full p-3 border-2 border-lavender rounded-lg focus:ring-rose-pink focus:border-rose-pink transition duration-150">
+                        
+                        <input type="email" id="inputContact" placeholder="Contact (Optional)" value="${appState.userData.contact}" 
+                                class="w-full p-3 border-2 border-lavender rounded-lg focus:ring-rose-pink focus:border-rose-pink transition duration-150">
+                    </div>
+
+                    <p id="errorMsg" class="text-red-500 text-sm mt-4 hidden text-center"></p>
+                    
+                    <button id="nextSceneBtn" onclick="nextScene()" 
+                            class="w-full mt-8 py-3 bg-rose-pink text-white font-extrabold text-lg rounded-full shadow-lg hover:bg-pink-600 transition duration-300 transform hover:scale-[1.02] border-2 border-rose-pink hover:border-glitter-gold">
+                        Continue the Journey 👑
+                    </button>
+                </div>
+            `;
+        }
+
+        /**
+         * Scene 2: Instagram Profile Mockup (Pastel)
+         */
+        function getScene2HTML() {
+            const handle = appState.userData.handle.replace('@', '').trim() || '_shyymmz_'; 
+            const instaUrl1 = `https://www.instagram.com/shyymmz_/?utm_source=ig_web_button_share_sheet`;
+
+            return `
+                <div class="w-full max-w-md flex flex-col items-center">
+                    <a href="${instaUrl1}" target="_blank" class="w-full bg-white/90 p-8 rounded-2xl profile-card border-t-8 border-glitter-gold text-center block no-underline text-current">
+                        <h2 class="text-3xl font-title text-lavender mb-6">A Small gift from <br>Shaheem KP.</h2>
+                        
+                        <!-- Circular Profile Card Container -->
+                        <div class="scene-two-profile-inner rounded-xl">
+                            <!-- Fully Rounded Icon Holder -->
+                            <div class="mx-auto w-24 h-24 rounded-full bg-cover bg-center mb-4 border-4 border-glitter-gold shadow-md" 
+                                style="background-image: url('${defaultProfileImageUrl}');">
+                            </div>
+                            <!-- Displays the dynamic user's handle -->
+                            <p class="text-2xl font-title text-rose-pink">@_shyymmz_</p> 
+                            <p class="text-sm text-gray-500 font-sans opacity-80 mt-1">Contact Me for more.</p>
+                        </div>
+                    </a>
+
+                    <button id="nextSceneBtn" onclick="nextScene()" 
+                            class="w-full mt-8 py-3 bg-lavender text-white font-extrabold text-lg rounded-full shadow-lg hover:bg-rose-pink transition duration-300 transform hover:scale-[1.02]">
+                        Continue the Journey 👑                    </button>
+                </div>
+            `;
+        }
+
+        /**
+         * Scene 3: FINAL CONFIRMATION
+         */
+        function getScene3HTML() {
+            const handle = appState.userData.handle.replace('@', '').trim() || '_shyymmz_'; 
+            const instaUrl = `https://www.instagram.com/${handle}/?utm_source=ig_web_button_share_sheet`;
+
+            return `
+                <div class="w-full max-w-md flex flex-col items-center">
+                    <a href="${instaUrl}" target="_blank" class="w-full bg-white/90 p-8 rounded-2xl profile-card border-t-8 border-rose-pink text-center block no-underline text-current">
+                        <h2 class="text-3xl font-title text-rose-pink mb-6">Confirmed! Ready for the grand reveal?</h2>
+                        
+                        <!-- Circular Profile Card Container -->
+                        <div class="p-6 bg-lavender/10 inline-block shadow-inner border border-lavender/30 transition duration-300 hover:bg-lavender/20 rounded-xl">
+                            <!-- Fully Rounded Icon Holder -->
+                            <div class="mx-auto w-24 h-24 rounded-full bg-cover bg-center mb-4 border-4 border-glitter-gold shadow-md" 
+                                style="background-image: url('');">
+                            </div>
+                            <!-- Displays the user's handle, or the default if none provided -->
+                            <p class="text-2xl font-title text-lavender">@${handle}</p> 
+                            <p class="text-sm text-gray-500 font-sans opacity-80 mt-1">Your details are locked in. The final surprise is next! (click to view profile).</p>
+                        </div>
+                    </a>
+
+                    <button id="nextSceneBtn" onclick="nextScene()" 
+                            class="w-full mt-8 py-3 bg-rose-pink text-white font-extrabold text-lg rounded-full shadow-lg hover:bg-pink-600 transition duration-300 transform hover:scale-[1.02]">
+                        Are you ready?
+                    </button>
+                </div>
+            `;
+        }
+
+        /**
+         * Scene 4: Happy Birthday Finale (Confetti & Glam) - UPDATED BUTTONS
+         */
+        function getScene4HTML() {
+            const instaUrl = 'https://www.instagram.com/_shyymmz_/?utm_source=ig_web_button_share_sheet';
+            
+            return `
+                <div class="text-center p-4 sm:p-12 bg-white rounded-3xl shadow-[0_0_50px_rgba(255,105,180,0.8)] border-8 border-rose-pink max-w-xl w-full">
+                    
+                    <h1 id="finalMessage" class="text-6xl sm:text-9xl font-title text-rose-pink leading-tight mb-4 inline-block birthday-title-glam" style="opacity: 0;">
+                        Sweet Sixteen!
+                    </h1>
+                    <h2 class="text-4xl sm:text-6xl font-extrabold text-lavender leading-snug font-sans">
+                        Laiba 
+                    </h2>
+                    
+                    <!-- Placeholder for shared photo/gallery -->
+                    <div class="mt-8 mb-8 mx-auto w-32 h-32 rounded-full bg-cover bg-center border-4 border-glitter-gold shadow-lg" 
+                        style="background-image: url('https://i.postimg.cc/ydk7SgRz/Screenshot-2025-09-28-074430.png');">
+                    </div>
+
+                    <div class="mt-8 p-4 bg-lavender/10 rounded-xl font-sans">
+                        <p class="text-xl text-gray-700 font-semibold italic">
+                            May this year be as magical as you are. We love you!
+                        </p>
+                    </div>
+                    
+                    <div class="flex flex-col space-y-4 sm:space-y-0 sm:space-x-4 mt-8">
+                        <!-- Removed: 'Wish like comment!' button -->
+                        
+                        <!-- FEATURE: View Shared Wishes -->
+                        <button onclick="openWishesArchive()" 
+                                class="w-full px-4 py-3 bg-rose-pink text-white font-bold rounded-full shadow-lg transition duration-300 hover:scale-[1.02] border-2 border-rose-pink hover:border-glitter-gold">
+                            View Shared Wishes 👑
+                        </button>
+                    </div>
+                     <!-- Contact button moved below the main features -->
+                    <button onclick="window.open('${instaUrl}', '_blank')" 
+                            class="w-full mt-4 py-3 bg-lavender text-white font-bold rounded-full shadow-lg transition duration-300 hover:scale-[1.02] border-2 border-lavender hover:border-rose-pink">
+                        Contact Me
+                    </button>
+                </div>
+            `;
+        }
+
+
+        /**
+         * Handles validation and scene transition logic.
+         */
+        window.nextScene = function() {
+            if (appState.currentScene === 1) {
+                const nameInput = document.getElementById('inputName');
+                const handleInput = document.getElementById('inputHandle');
+                const errorMsg = document.getElementById('errorMsg');
+
+                if (!nameInput.value.trim() || !handleInput.value.trim()) {
+                    errorMsg.textContent = 'Name and Instagram handle are required, Your Majesty.';
+                    errorMsg.classList.remove('hidden');
+                    return;
+                }
+
+                // Save data and proceed
+                appState.userData.name = nameInput.value.trim();
+                appState.userData.handle = handleInput.value.trim();
+                appState.userData.contact = document.getElementById('inputContact').value.trim();
+            }
+
+            appState.currentScene++;
+            if (appState.currentScene > 4) {
+                appState.currentScene = 4;
+            }
+            
+            renderScene();
+        }
+
+        // --- INITIALIZATION ---
+        window.onload = initFirebase; // Start Firebase on load
+        // Initial render is called inside onAuthStateChanged
+        
+    </script>
+</body>
+</html>
